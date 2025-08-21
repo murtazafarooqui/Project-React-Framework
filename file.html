@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Framework</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0D0D0D;
+            font-family: "Geist", sans-serif;
+            overflow-x: hidden;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding-right: 25px;
+        }
+
+        li {
+            cursor: pointer;
+        }
+
+        .Nav-bar {
+            background-color: #333333;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            height: 40px;
+        }
+
+        .logo-h1 {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        span {
+            font-size: 14px;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 100px 50px 50px;
+        }
+
+        .head {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 900;
+            background: linear-gradient(0deg, gray, darkgray);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .para {
+            line-height: 1.6;
+            font-size: clamp(18px, 3vw, 25px);
+            background: linear-gradient(0deg, gray, darkgray);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        .bolding {
+            background: linear-gradient(0deg, white, white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bolder;
+        }
+
+        .btn {
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: clamp(14px, 2vw, 18px);
+            font-weight: 700;
+            border: none;
+            min-width: 180px;
+            cursor: pointer;
+        }
+
+        .btn1 {
+            color: white;
+            background-color: gray;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 8px 8px 10px rgba(255, 255, 255, 0.329);
+            transition: all ease 0.3s;
+        }
+
+        .btn1:hover {
+            transform: translateY(-5px);
+            box-shadow: 12px 12px 10px rgba(255, 255, 255, 0.329);
+        }
+
+        .btn2 {
+            color: black;
+            background-color: white;
+            box-shadow: 8px 8px 10px rgb(204, 203, 203);
+            transition: all ease 0.3s;
+        }
+
+        .btn2:hover {
+            transform: translateY(-5px);
+            box-shadow: 12px 12px 10px rgb(204, 203, 203);
+        }
+
+        .btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .procarhead {
+            text-align: center;
+            font-weight: 500;
+            font-size: clamp(28px, 5vw, 40px);
+            margin-bottom: 50px;
+            padding: 0 20px;
+            line-height: 1.3;
+        }
+
+        .container {
+            display: grid;
+            column-gap: 30px;
+            row-gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            padding: 20px 50px;
+            place-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(77, 73, 73);
+            width: 100%;
+            max-width: 350px;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            transition: all ease 0.3s;
+            border: 2px solid rgb(87, 128, 143);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotate(1deg);
+            background-color: #333333;
+        }
+
+        .fa-react {
+            color: rgb(20, 151, 202);
+            font-size: 70px;
+        }
+
+        .subcard {
+            padding: 30px 7px 10px 7px;
+        }
+
+        .subcard h1 {
+            font-size: clamp(20px, 3vw, 24px);
+            margin-bottom: 10px;
+        }
+
+        .subcard p {
+            font-size: clamp(14px, 2vw, 16px);
+            line-height: 1.5;
+        }
+
+        .img {
+            height: 70px;
+            width: 70px;
+            padding-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .Nav-bar {
+                flex-direction: column;
+                gap: 20px;
+                position: relative;
+                padding: 15px;
+            }
+
+            .logo-h1 h1 {
+                font-size: clamp(20px, 4vw, 24px);
+            }
+
+            ul {
+                gap: 15px;
+                padding-right: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 50px 20px 30px;
+                min-height: 80vh;
+            }
+
+            .para br {
+                display: none;
+            }
+
+            .btns {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .card {
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 30px 15px 20px;
+            }
+
+            .Nav-bar {
+                padding: 10px 15px;
+            }
+
+            .logo-h1 {
+                gap: 15px;
+            }
+
+            .logo {
+                height: 30px;
+            }
+
+            ul {
+                gap: 10px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .fa-react,
+            .img {
+                height: 50px;
+                width: 50px;
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="main">
+        <header class="Nav-bar">
+            <div class="logo-h1">
+                <div class="logo"
+                    style="background: #61DAFB; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000;">
+                    R</div>
+                <h1>NEXT<span>. JS</span></h1>
+            </div>
+            <ul>
+                <li>Home</li>
+                <li>About</li>
+                <li>Contacts</li>
+                <li>Services</li>
+            </ul>
+        </header>
+
+        <div class="hero">
+            <h1 class="head">The React Framework for the Web</h1>
+            <p class="para">Used by some of the world's largest companies, Next.js enables you to create <span
+                    class="bolding">high-quality web applications</span> with the power of React components.</p>
+            <div class="btns">
+                <button class="btn1 btn">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn2 btn">Learn Next.js</button>
+            </div>
+        </div>
+
+        <h1 class="procarhead">
+            Built on a foundation of fast, production-grade tooling
+        </h1>
+
+        <div class="container">
+            <div class="card">
+                <i class="fa-brands fa-react"></i>
+                <div class="subcard">
+                    <h1>React</h1>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Culpa!</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div
+                    style="background: #FFA500; width: 70px; height: 70px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; margin-left: 5px;">
+                    T</div>
+                <div class="subcard">
+                    <h1>TurboPack</h1>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Culpa!</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div
+                    style="background: #FF6B6B; width: 70px; height: 70px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; margin-left: 5px;">
+                    S</div>
+                <div class="subcard">
+                    <h1>Speedy Web Compiler</h1>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Culpa!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+body {
+    background-color: #0D0D0D;
+    font-family: "Geist", sans-serif;
+    overflow-x: hidden;
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding-right: 25px;
+}
+
+li {
+    cursor: pointer;
+}
+
+.Nav-bar {
+    background-color: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+
+}
+
+.logo {
+    height: 40px;
+}
+
+.logo-h1 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+span {
+    font-size: 14px;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    text-align: center;
+    padding: 0 50px;
+    margin-top: 90px;
+}
+
+.head {
+    font-size: 80px;
+    font-weight: 900;
+    background: linear-gradient(0deg, gray, darkgray);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.para {
+    line-height: 30px;
+    font-size: 25px;
+    background: linear-gradient(0deg, gray, darkgray);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bolding {
+    background: linear-gradient(0deg, white, white);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 25px;
+    font-weight: bolder;
+}
+
+.btn {
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    width: 200px;
+    cursor: pointer;
+}
+
+.btn1 {
+    color: white;
+    background-color: gray;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    box-shadow: 8px 8px 10px rgba(255, 255, 255, 0.329);
+    transition: all ease 0.3s;
+}
+
+.btn1:hover {
+    transform: translateY(-5px);
+    box-shadow: 12px 12px 10px rgba(255, 255, 255, 0.329);
+
+}
+
+.btn2 {
+    color: black;
+    background-color: white;
+    box-shadow: 8px 8px 10px rgb(204, 203, 203);
+    transition: all ease 0.3s;
+
+}
+
+.btn2:hover {
+    transform: translateY(-5px);
+    box-shadow: 12px 12px 10px rgb(204, 203, 203);
+
+}
+
+.btns {
+    display: flex;
+    gap: 40px;
+}
+
+.procarhead{
+    text-align: center;
+    font-weight: 500;
+    font-size: 40px;
+    margin-bottom: 50px;
+}
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 200px;
+    gap: 50px;
+}
+
+.line{
+    width: 80%;
+    height: 2px;
+    background-color: rgb(87, 82, 82);
+    margin-bottom: 30px;
+    
+}
+.linesec{
+    display: flex;
+    justify-content: center;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(77, 73, 73);
+    width: 350px;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    transition: all ease 0.3s;
+    border: 2px solid rgb(87, 128, 143);
+    cursor: pointer;
+
+}
+
+.card:hover {
+    transform: scale(1.05) rotate(1deg);
+    background-color: #333333;
+}
+
+.fa-react {
+    color: rgb(20, 151, 202);
+    font-size: 70px;
+
+}
+
+.subcard {
+    padding: 30px 7px 10px 7px;
+
+}
+
+.img{
+    height: 70px;
+    width: 70px;
+    padding-left: 5px;
+}
